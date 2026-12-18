@@ -13,8 +13,8 @@ export const SCAN_LIMITS = {
   /** Leave time to persist results and send alerts inside Hobby's 60s function cap. */
   timeBudgetMs: 90_000,
   fetchTimeoutMs: 6_000,
-  detailConcurrency: 2,
-  maxDetailFetchesPerSource: 15,
+  detailConcurrency: 4,
+  maxDetailFetchesPerSource: 25,
   staleScanAfterMs: 10 * 60_000,
 } as const
 
