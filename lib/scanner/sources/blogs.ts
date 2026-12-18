@@ -110,21 +110,20 @@ function makeRssSource(id: string, url: string): DealSource {
 }
 
 export const BLOG_FEEDS: [id: string, url: string][] = [
+  // Only feeds that post real priced deals with a discount (tested 2026-12-18).
   ['mytopdeals', 'https://www.mytopdeals.net/feed/'],
+  ['mytopdeals-amazon', 'https://www.mytopdeals.net/tag/amazon/feed/'],
+  ['mytopdeals-preisfehler', 'https://www.mytopdeals.net/tag/preisfehler/feed/'],
   ['schnaeppchenfuchs', 'https://www.schnaeppchenfuchs.com/rss'],
   ['mydealz-preisfehler', 'https://www.mydealz.de/rss/gruppe/preisfehler'],
-  ['mydealz-freebies', 'https://www.mydealz.de/rss/gruppe/freebies'],
+  ['mydealz-home', 'https://www.mydealz.de/rss/gruppe/home-living'],
+  ['mydealz-smartphone', 'https://www.mydealz.de/rss/gruppe/smartphone'],
   ['monsterdealz', 'https://www.monsterdealz.de/feed/'],
   ['mein-deal', 'https://www.mein-deal.com/feed/'],
-  // Dedicated price-error (Preisfehler) feeds
-  ['mytopdeals-preisfehler', 'https://www.mytopdeals.net/tag/preisfehler/feed/'],
   ['mein-deal-preisfehler', 'https://www.mein-deal.com/category/preisfehler/feed/'],
-  // Collectibles + tech deal sites
-  ['pokezentrum', 'https://www.pokezentrum.de/feed/'],
-  ['computerbild', 'https://www.computerbild.de/rssfeed_2261.xml?node=10'],
-  ['mobilegeeks', 'https://www.mobilegeeks.de/feed/'],
-  ['apfelpage', 'https://www.apfelpage.de/feed/'],
-  ['techbook', 'https://www.techbook.de/feed'],
+  ['dealgott', 'https://www.dealgott.de/feed/'],
+  ['dealgott-preisfehler', 'https://www.dealgott.de/category/preisfehler/feed/'],
+  ['sparhamster', 'https://www.sparhamster.at/feed/'],
 ]
 
 export const blogSources: DealSource[] = BLOG_FEEDS.map(([id, url]) => makeRssSource(id, url))
