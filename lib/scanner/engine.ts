@@ -24,7 +24,7 @@ function stockText(deal: RawDeal) {
   return deal.availability
 }
 
-const JUNK_RE = /leasing|leasen|jahresabo|\babo\b|e-paper|zeitschrift|magazin|google play|app store|handyvertrag|tarif|kreuzfahrt|reise|hotel|flug|urlaub/i
+const JUNK_RE = /leasing|leasen|jahresabo|\babo\b|abonnement|e-paper|zeitschrift|magazin|google play|app store|handyvertrag|vertrag|tarif|kreuzfahrt|reise|hotel|flug|urlaub|mtl\.|monatlich|\/\s*monat|pro monat|im monat|grundgeb|laufzeit|freenet|allnet|datenvolumen|esim|sim-?karte|klarmobil|congstar|mobilcom|winsim|fraenk|finanzierung|ratenzahlung/i
 
 const GONE_RE = /abgelaufen|ausverkauft|nicht mehr (?:verf(?:ü|ue)gbar|erh(?:ä|ae)ltlich|lieferbar|bestellbar)|derzeit nicht verf(?:ü|ue)gbar|currently unavailable|deal (?:ist )?(?:vorbei|beendet)|leider vorbei|vergriffen|nicht auf lager|expired/i
 
