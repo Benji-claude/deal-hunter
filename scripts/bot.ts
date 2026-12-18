@@ -7,7 +7,7 @@ import { ensureAlertSchema, handleCallback, recheckAlerts } from '../lib/scanner
 // within seconds (long polling) and rechecks alerted deals every 15 seconds.
 
 const END = Date.now() + Number(process.env.BOT_MINUTES ?? 345) * 60_000
-const RECHECK_MS = 15_000
+const RECHECK_MS = 60_000
 const chatId = String(process.env.TELEGRAM_CHAT_ID ?? '')
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
