@@ -1,6 +1,6 @@
 export const SCAN_RULES = {
   minDiscountPct: 65,
-  maxEligiblePrice: 2000,
+  maxEligiblePrice: 10000,
   /** Normal (market) price must be at least this, so cheap junk at 75% off isn't flagged. */
   minOriginalPrice: 50,
   maxQuantity: 3,
