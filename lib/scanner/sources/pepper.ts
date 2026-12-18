@@ -110,7 +110,7 @@ function toRawDeal(site: PepperSite, item: PepperItem): RawDeal | undefined {
 function createPepperSource(site: PepperSite): DealSource {
   return {
     id: site.id,
-    maxEnrich: 6,
+    maxEnrich: 25,
     async fetchDeals() {
       const byId = new Map<string, RawDeal>()
       const results = await Promise.all(site.feeds.map(async (feed) => {
@@ -134,7 +134,7 @@ function createPepperSource(site: PepperSite): DealSource {
     },
     shouldEnrich: (deal) =>
       site.hasDetailState &&
-      (Boolean(matchCategory([deal.title, ...deal.sourceCategories], false)) || mentionsPriceError(deal.text)),
+      (!deal.marketPrice || Boolean(matchCategory([deal.title, ...deal.sourceCategories], false)) || mentionsPriceError(deal.text)),
     async enrich(deal) {
       if (!site.hasDetailState) return deal
       const html = await fetchText(deal.dealUrl)
@@ -185,7 +185,7 @@ export const mydealzSource = createPepperSource({
   id: 'mydealz',
   origin: 'https://www.mydealz.de',
   imageHost: 'https://static.mydealz.de',
-  feeds: ['https://www.mydealz.de/rss/alles', 'https://www.mydealz.de/rss/trending', 'https://www.mydealz.de/rss/hot', 'https://www.mydealz.de/rss/gruppe/preisfehler', 'https://www.mydealz.de/rss/gruppe/elektronik', 'https://www.mydealz.de/rss/gruppe/gaming'],
+  feeds: ['https://www.mydealz.de/rss/alles', 'https://www.mydealz.de/rss/trending', 'https://www.mydealz.de/rss/hot', 'https://www.mydealz.de/rss/gruppe/preisfehler', 'https://www.mydealz.de/rss/gruppe/elektronik', 'https://www.mydealz.de/rss/gruppe/gaming', 'https://www.mydealz.de/rss/gruppe/home-living', 'https://www.mydealz.de/rss/gruppe/smartphone', 'https://www.mydealz.de/rss/gruppe/spielzeug', 'https://www.mydealz.de/rss/gruppe/apple', 'https://www.mydealz.de/rss/gruppe/xbox', 'https://www.mydealz.de/rss/gruppe/playstation', 'https://www.mydealz.de/rss/gruppe/auto', 'https://www.mydealz.de/rss/gruppe/garten', 'https://www.mydealz.de/rss/gruppe/baumarkt', 'https://www.mydealz.de/rss/gruppe/uhren', 'https://www.mydealz.de/rss/gruppe/lego', 'https://www.mydealz.de/rss/gruppe/smart-home', 'https://www.mydealz.de/rss/gruppe/computer', 'https://www.mydealz.de/rss/gruppe/haustier'],
   shipsToGermany: 'unknown',
   hasDetailState: true,
 })
@@ -194,7 +194,7 @@ export const preisjaegerSource = createPepperSource({
   id: 'preisjaeger',
   origin: 'https://www.preisjaeger.at',
   imageHost: 'https://static.preisjaeger.at',
-  feeds: ['https://www.preisjaeger.at/rss/alle', 'https://www.preisjaeger.at/rss/trends', 'https://www.preisjaeger.at/rss/hot', 'https://www.preisjaeger.at/rss/gruppe/preisfehler'],
+  feeds: ['https://www.preisjaeger.at/rss/alle', 'https://www.preisjaeger.at/rss/trends', 'https://www.preisjaeger.at/rss/hot', 'https://www.preisjaeger.at/rss/gruppe/preisfehler', 'https://www.preisjaeger.at/rss/gruppe/spielzeug', 'https://www.preisjaeger.at/rss/gruppe/sport', 'https://www.preisjaeger.at/rss/gruppe/gaming', 'https://www.preisjaeger.at/rss/gruppe/computer', 'https://www.preisjaeger.at/rss/gruppe/elektronik'],
   shipsToGermany: 'unknown',
   hasDetailState: false,
 })
