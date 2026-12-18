@@ -64,6 +64,6 @@ jobs:
             echo "::group::Scan $n ($(date -u +%H:%M:%S))"
             timeout 170 npm run scan || echo "::warning::Scan $n failed; retrying next minute"
             echo "::endgroup::"
-            wait=$((20 - (SECONDS - start)))
+            wait=$((60 - (SECONDS - start)))
             if [ $wait -gt 0 ]; then sleep $wait; fi
           done
